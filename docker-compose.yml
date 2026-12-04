@@ -66,7 +66,7 @@ services:
       INTERNAL_GESTION_API_URL: http://spinzone-gestion-api:8000
     # The only published port: the web app.
     ports:
-      - "4322:4322"
+      - "4322:3000"
 
 volumes:
   spinzone-pgdata:

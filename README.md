@@ -4,7 +4,7 @@ Tienda en línea de artículos de tenis de mesa. Tres servicios sobre PostgreSQL
 
 | Servicio | Tecnología | Puerto |
 | --- | --- | --- |
-| `spinzone-web` | Next.js | 4322 |
+| `spinzone-web` | Next.js | 4322 (host) → 3000 |
 | `spinzone-api` | Express (productos, autenticación, Webpay, dólar observado) | solo red interna (3001) |
 | `spinzone-gestion-api` | FastAPI (clientes, empleados, pedidos) | solo red interna (8000) |
 | `spinzone-db` | PostgreSQL 16 | solo red interna |
