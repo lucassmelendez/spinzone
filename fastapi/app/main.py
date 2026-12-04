@@ -9,7 +9,7 @@ configure_logging()
 app = FastAPI(
     title="API de gestión de SpinZone",
     version="1.0.0",
-    description="API para gestionar clientes y empleados usando FastAPI y Supabase"
+    description="API para gestionar clientes y empleados usando FastAPI y PostgreSQL"
 )
 
 app.add_middleware(

@@ -6,17 +6,16 @@ def iniciar_app():
     """
     Inicia la aplicación FastAPI usando uvicorn.
     """
-    print("Iniciando la API con FastAPI y Supabase...")
+    print("Iniciando la API con FastAPI y PostgreSQL...")
     
     ruta_raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     
     ruta_env = os.path.join(ruta_raiz, '.env')
     if not os.path.exists(ruta_env):
         print("ADVERTENCIA: No se encontró el archivo .env")
-        print("Por favor, crea este archivo con las variables SUPABASE_URL y SUPABASE_KEY")
+        print("Por favor, crea este archivo con la variable DATABASE_URL")
         print("Ejemplo:")
-        print("SUPABASE_URL=https://tu-proyecto.supabase.co")
-        print("SUPABASE_KEY=tu-api-key-de-supabase")
+        print("DATABASE_URL=postgresql://usuario:clave@localhost:5432/spinzone")
         respuesta = input("¿Deseas continuar de todos modos? (s/n): ")
         if respuesta.lower() != 's':
             sys.exit(1)

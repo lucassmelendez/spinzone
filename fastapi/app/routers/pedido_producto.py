@@ -29,13 +29,13 @@ router = APIRouter(
 @router.get("/pedido/{id_pedido}")
 def obtener_productos_por_pedido(id_pedido: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_pedido = supabase.table('pedido').select('id_pedido').eq('id_pedido', id_pedido).execute()
+        check_pedido = db.table('pedido').select('id_pedido').eq('id_pedido', id_pedido).execute()
         if not check_pedido.data or len(check_pedido.data) == 0:
             raise HTTPException(status_code=404, detail="Pedido no encontrado")
         
-        response = supabase.table('pedido_producto').select('*').eq('id_pedido', id_pedido).execute()
+        response = db.table('pedido_producto').select('*').eq('id_pedido', id_pedido).execute()
         
         if not response.data:
             return []
@@ -49,13 +49,13 @@ def obtener_productos_por_pedido(id_pedido: int):
 @router.get("/producto/{id_producto}")
 def obtener_pedidos_por_producto(id_producto: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_producto = supabase.table('producto').select('id_producto').eq('id_producto', id_producto).execute()
+        check_producto = db.table('producto').select('id_producto').eq('id_producto', id_producto).execute()
         if not check_producto.data or len(check_producto.data) == 0:
             raise HTTPException(status_code=404, detail="Producto no encontrado")
         
-        response = supabase.table('pedido_producto').select('*').eq('id_producto', id_producto).execute()
+        response = db.table('pedido_producto').select('*').eq('id_producto', id_producto).execute()
         
         if not response.data:
             return []
@@ -69,7 +69,7 @@ def obtener_pedidos_por_producto(id_producto: int):
 @router.post("/")
 def agregar_producto_a_pedido(pedido_producto: PedidoProductoCreate):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
         datos_producto = {
             "cantidad": pedido_producto.cantidad,
@@ -82,12 +82,12 @@ def agregar_producto_a_pedido(pedido_producto: PedidoProductoCreate):
         print(f"Intentando insertar producto {datos_producto['id_producto']} en pedido {datos_producto['id_pedido']}")
         
         try:
-            check_existente = supabase.table('pedido_producto').select('id_pedido_producto').eq('id_pedido', datos_producto['id_pedido']).eq('id_producto', datos_producto['id_producto']).execute()
+            check_existente = db.table('pedido_producto').select('id_pedido_producto').eq('id_pedido', datos_producto['id_pedido']).eq('id_producto', datos_producto['id_producto']).execute()
             
             if check_existente.data and len(check_existente.data) > 0:
                 print(f"Producto ya existe en el pedido. Actualizando cantidad.")
                 
-                response = supabase.table('pedido_producto').update({
+                response = db.table('pedido_producto').update({
                     "cantidad": datos_producto['cantidad'],
                     "precio_unitario": datos_producto['precio_unitario'],
                     "subtotal": datos_producto['subtotal']
@@ -97,22 +97,22 @@ def agregar_producto_a_pedido(pedido_producto: PedidoProductoCreate):
         except Exception as check_ex:
             print(f"Error al verificar existencia del producto: {str(check_ex)}. Continuando con inserción.")
         
-        response = supabase.table('pedido_producto').insert(datos_producto).execute()
+        response = db.table('pedido_producto').insert(datos_producto).execute()
         
         if response.data and len(response.data) > 0:
             try:
-                pedido_response = supabase.table('pedido').select('medio_pago_id').eq('id_pedido', datos_producto['id_pedido']).execute()
+                pedido_response = db.table('pedido').select('medio_pago_id').eq('id_pedido', datos_producto['id_pedido']).execute()
                 
                 if pedido_response.data and len(pedido_response.data) > 0 and pedido_response.data[0]['medio_pago_id'] == 1:
                     try:
-                        producto_response = supabase.table('producto').select('stock').eq('id_producto', datos_producto['id_producto']).execute()
+                        producto_response = db.table('producto').select('stock').eq('id_producto', datos_producto['id_producto']).execute()
                         
                         if producto_response.data and len(producto_response.data) > 0:
                             producto = producto_response.data[0]
                             
                             nuevo_stock = max(0, producto['stock'] - datos_producto['cantidad'])
                             
-                            update_response = supabase.table('producto').update({'stock': nuevo_stock}).eq('id_producto', datos_producto['id_producto']).execute()
+                            update_response = db.table('producto').update({'stock': nuevo_stock}).eq('id_producto', datos_producto['id_producto']).execute()
                             
                             if update_response.error:
                                 print(f"Error al actualizar stock del producto {datos_producto['id_producto']}: {update_response.error}")
@@ -135,10 +135,10 @@ def agregar_producto_a_pedido(pedido_producto: PedidoProductoCreate):
 @router.post("/bulk/{id_pedido}")
 def agregar_multiples_productos(id_pedido: int, productos: ProductosEnPedido):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
         try:
-            check_pedido = supabase.table('pedido').select('id_pedido, medio_pago_id').eq('id_pedido', id_pedido).execute()
+            check_pedido = db.table('pedido').select('id_pedido, medio_pago_id').eq('id_pedido', id_pedido).execute()
             if not check_pedido.data or len(check_pedido.data) == 0:
                 raise HTTPException(status_code=404, detail="Pedido no encontrado")
             
@@ -173,21 +173,21 @@ def agregar_multiples_productos(id_pedido: int, productos: ProductosEnPedido):
         print(f"Primer producto: {productos_a_insertar[0] if productos_a_insertar else 'No hay productos'}")
         
         try:
-            response = supabase.table('pedido_producto').insert(productos_a_insertar).execute()
+            response = db.table('pedido_producto').insert(productos_a_insertar).execute()
             
             if response.data:
                 if es_transferencia:
                     print(f"Actualizando stock para {len(productos_a_insertar)} productos (pago por transferencia)")
                     for producto in productos_a_insertar:
                         try:
-                            producto_response = supabase.table('producto').select('stock').eq('id_producto', producto['id_producto']).execute()
+                            producto_response = db.table('producto').select('stock').eq('id_producto', producto['id_producto']).execute()
                             
                             if producto_response.data and len(producto_response.data) > 0:
                                 stock_actual = producto_response.data[0]['stock']
                                 
                                 nuevo_stock = max(0, stock_actual - producto['cantidad'])
                                 
-                                update_response = supabase.table('producto').update({'stock': nuevo_stock}).eq('id_producto', producto['id_producto']).execute()
+                                update_response = db.table('producto').update({'stock': nuevo_stock}).eq('id_producto', producto['id_producto']).execute()
                                 
                                 if update_response.error:
                                     print(f"Error al actualizar stock del producto {producto['id_producto']}: {update_response.error}")
@@ -212,9 +212,9 @@ def agregar_multiples_productos(id_pedido: int, productos: ProductosEnPedido):
 @router.put("/{id_pedido}/{id_producto}")
 def actualizar_producto_en_pedido(id_pedido: int, id_producto: int, datos: PedidoProductoUpdate):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_existente = supabase.table('pedido_producto').select('id_pedido_producto').eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
+        check_existente = db.table('pedido_producto').select('id_pedido_producto').eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
         if not check_existente.data or len(check_existente.data) == 0:
             raise HTTPException(status_code=404, detail="El producto no existe en el pedido especificado")
         
@@ -223,7 +223,7 @@ def actualizar_producto_en_pedido(id_pedido: int, id_producto: int, datos: Pedid
         if not datos_actualizar:
             raise HTTPException(status_code=400, detail="No se proporcionaron datos para actualizar")
         
-        response = supabase.table('pedido_producto').update(datos_actualizar).eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
+        response = db.table('pedido_producto').update(datos_actualizar).eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
         
         return {"mensaje": "Producto en pedido actualizado con éxito", "pedido_producto": response.data[0]}
     except Exception as ex:
@@ -234,13 +234,13 @@ def actualizar_producto_en_pedido(id_pedido: int, id_producto: int, datos: Pedid
 @router.delete("/{id_pedido}/{id_producto}")
 def eliminar_producto_de_pedido(id_pedido: int, id_producto: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_existente = supabase.table('pedido_producto').select('id_pedido_producto').eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
+        check_existente = db.table('pedido_producto').select('id_pedido_producto').eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
         if not check_existente.data or len(check_existente.data) == 0:
             raise HTTPException(status_code=404, detail="El producto no existe en el pedido especificado")
         
-        response = supabase.table('pedido_producto').delete().eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
+        response = db.table('pedido_producto').delete().eq('id_pedido', id_pedido).eq('id_producto', id_producto).execute()
         
         return {"mensaje": "Producto eliminado del pedido con éxito"}
     except Exception as ex:
@@ -251,9 +251,9 @@ def eliminar_producto_de_pedido(id_pedido: int, id_producto: int):
 @router.get("/{id_pedido_producto}")
 def obtener_detalle_pedido_producto(id_pedido_producto: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('pedido_producto').select('*').eq('id_pedido_producto', id_pedido_producto).execute()
+        response = db.table('pedido_producto').select('*').eq('id_pedido_producto', id_pedido_producto).execute()
         
         if not response.data or len(response.data) == 0:
             raise HTTPException(status_code=404, detail="Detalle de pedido-producto no encontrado")
@@ -267,9 +267,9 @@ def obtener_detalle_pedido_producto(id_pedido_producto: int):
 @router.get("/productos/mas-vendidos")
 def obtener_productos_mas_vendidos(limit: Optional[int] = 15):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        pedido_productos = supabase.table('pedido_producto').select('id_producto, cantidad').execute()
+        pedido_productos = db.table('pedido_producto').select('id_producto, cantidad').execute()
         
         if not pedido_productos.data:
             return []
@@ -300,7 +300,7 @@ def obtener_productos_mas_vendidos(limit: Optional[int] = 15):
         
         productos = []
         for id_producto, total_vendido in productos_ordenados:
-            producto_info = supabase.table('producto').select('*').eq('id_producto', id_producto).execute()
+            producto_info = db.table('producto').select('*').eq('id_producto', id_producto).execute()
             
             if producto_info.data and len(producto_info.data) > 0:
                 producto = producto_info.data[0]

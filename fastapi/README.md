@@ -1,18 +1,16 @@
-# 🚀 API de Gestión de SpinZone con FastAPI y Supabase
+# 🚀 API de Gestión de SpinZone con FastAPI y PostgreSQL
 
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0+-blue.svg)
-![Supabase](https://img.shields.io/badge/Supabase-2.15.0+-green.svg)
 ![Python](https://img.shields.io/badge/Python-3.7+-yellow.svg)
 [![Vercel](https://img.shields.io/badge/Vercel-Deployed-black.svg)](https://szfast-api.vercel.app)
 
-Una API REST robusta para la gestión de clientes, empleados, pedidos y productos en el sistema SpinZone. Desarrollada con FastAPI como framework web y Supabase como base de datos.
+Una API REST robusta para la gestión de clientes, empleados, pedidos y productos en el sistema SpinZone. Desarrollada con FastAPI como framework web y PostgreSQL como base de datos.
 
 ## 📋 Índice
 
 - [✨ Características](#-características)
 - [🔧 Requisitos](#-requisitos)
 - [🛠️ Instalación](#️-instalación)
-- [⚙️ Configuración de Supabase](#️-configuración-de-supabase)
 - [🗄️ Estructura del Proyecto](#️-estructura-del-proyecto)
 - [📊 Estructura de la Base de Datos](#-estructura-de-la-base-de-datos)
 - [▶️ Ejecución](#️-ejecución)
@@ -35,7 +33,7 @@ Una API REST robusta para la gestión de clientes, empleados, pedidos y producto
 
 - Python 3.7 o superior
 - FastAPI 0.115.0 o superior
-- Supabase 2.15.0 o superior
+- PostgreSQL 14 o superior (o `docker compose up` desde la raíz)
 - Pydantic 2.0.0 o superior
 - Uvicorn 0.26.0 o superior
 - Starlette 0.35.0 o superior
@@ -58,8 +56,7 @@ Una API REST robusta para la gestión de clientes, empleados, pedidos y producto
    
    Crea un archivo `.env` en la raíz del proyecto:
    ```
-   SUPABASE_URL=https://tu-proyecto.supabase.co
-   SUPABASE_KEY=tu-api-key-de-supabase
+   DATABASE_URL=postgresql://usuario:clave@localhost:5432/spinzone
    ```
 
 ## 🗄️ Estructura del Proyecto
@@ -70,7 +67,7 @@ SZfastApi/
 │   └── index.py            # Handler principal para Vercel
 ├── app/                    # Código principal de la aplicación
 │   ├── main.py             # Punto de entrada de la aplicación FastAPI
-│   ├── database.py         # Configuración y conexión a Supabase
+│   ├── database.py         # Conexión a PostgreSQL (psycopg)
 │   └── routers/            # Endpoints organizados por recursos
 │       ├── clientes.py     # Rutas para gestión de clientes
 │       ├── empleados.py    # Rutas para gestión de empleados
@@ -208,7 +205,7 @@ Esta API está configurada para ser desplegada en Vercel. Para desplegarla, sigu
    - Ve al panel de control de Vercel
    - Selecciona tu proyecto
    - Ve a "Settings" > "Environment Variables"
-   - Añade las variables `SUPABASE_URL` y `SUPABASE_KEY` con los valores de tu proyecto de Supabase
+   - Añade la variable `DATABASE_URL` con la cadena de conexión de tu PostgreSQL
 
 4. Despliega tu proyecto:
    - Usando la CLI (desde la raíz del proyecto):

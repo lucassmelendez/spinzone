@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-spinzone}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-spinzone}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Schema and demo seeders run only on the first start (empty volume).
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-spinzone}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-spinzone}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      PORT: 3001
+      # "production" forces an http -> https redirect, which breaks local use.
+      NODE_ENV: ${NODE_ENV:-development}
+      WEBPAY_COMMERCE_CODE: ${WEBPAY_COMMERCE_CODE:-}
+      WEBPAY_API_KEY: ${WEBPAY_API_KEY:-}
+      WEBPAY_FORCE_INTEGRATION: ${WEBPAY_FORCE_INTEGRATION:-true}
+    ports:
+      - "3001:3001"
+
+  fastapi:
+    build: ./fastapi
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-spinzone}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-spinzone}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001/api}
+        NEXT_PUBLIC_FASTAPI_URL: ${NEXT_PUBLIC_FASTAPI_URL:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - fastapi
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:

@@ -2,10 +2,9 @@
 
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
 
-API REST para la plataforma SpinZone, desarrollada con Express.js y Supabase (PostgreSQL) para gestionar productos, usuarios, categorías y transacciones.
+API REST para la plataforma SpinZone, desarrollada con Express.js y PostgreSQL para gestionar productos, usuarios, categorías y transacciones.
 
 ## 📋 Índice
 
@@ -27,7 +26,7 @@ API REST para la plataforma SpinZone, desarrollada con Express.js y Supabase (Po
 
 - Gestión completa de productos (CRUD)
 - Autenticación y autorización con JWT
-- Integración con Supabase para almacenamiento de datos
+- Almacenamiento de datos en PostgreSQL
 - Integración con API de Transbank para procesamiento de pagos
 - Sistema de búsqueda y filtrado de productos
 - Manejo centralizado de errores
@@ -35,7 +34,7 @@ API REST para la plataforma SpinZone, desarrollada con Express.js y Supabase (Po
 ## 🔧 Requisitos Previos
 
 - Node.js (v14 o superior)
-- [Cuenta de Supabase](https://supabase.com/) (reemplaza a PostgreSQL local)
+- PostgreSQL 14 o superior (o `docker compose up` desde la raíz)
 - [Cuenta de Transbank](https://www.transbankdevelopers.cl/) (opcional, para procesamiento de pagos)
 
 ## 💻 Instalación
@@ -62,9 +61,8 @@ Crea un archivo `.env` en la raíz del proyecto con la siguiente estructura:
 PORT=3000
 NODE_ENV=development
 
-# Configuración de Supabase
-SUPABASE_URL=https://tu-proyecto.supabase.co
-SUPABASE_KEY=tu-api-key-supabase
+# Base de datos
+DATABASE_URL=postgresql://usuario:clave@localhost:5432/spinzone
 
 # JWT Secret
 JWT_SECRET=tu_clave_secreta_jwt

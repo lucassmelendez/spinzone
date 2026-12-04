@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth/AuthContext';
-import { isEmpleado, Producto } from '@/lib/api';
+import { API_URL, isEmpleado, Producto } from '@/lib/api';
 import { apiCache } from '@/lib/apiCache';
 import StockEditor from '@/components/bodega/StockEditor';
 import { FaSearch, FaChevronDown, FaPlus } from 'react-icons/fa';
@@ -174,7 +174,7 @@ export default function BodegaDashboard() {
       };
       
       // Enviar datos a la API
-      const response = await fetch('https://sz-backend.vercel.app/api/productos', {
+      const response = await fetch(`${API_URL}/productos`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

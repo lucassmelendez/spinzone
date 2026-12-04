@@ -1,0 +1,48 @@
+# SpinZone
+
+Tienda en línea de artículos de tenis de mesa. Tres servicios sobre PostgreSQL:
+
+| Servicio | Tecnología | Puerto |
+| --- | --- | --- |
+| `frontend` | Next.js | 3000 |
+| `backend` | Express (productos, autenticación, Webpay, dólar observado) | 3001 |
+| `fastapi` | FastAPI (clientes, empleados, pedidos) | 8000 |
+| `db` | PostgreSQL 16 | solo red interna |
+
+## Levantar con Docker Compose
+
+```bash
+cp .env.example .env      # ajusta POSTGRES_PASSWORD y JWT_SECRET
+docker compose up -d --build
+```
+
+Abre http://localhost:3000. La documentación de FastAPI está en http://localhost:8000/docs.
+
+En el **primer arranque** (volumen vacío) la base de datos ejecuta `db/init.sql`
+(esquema) y `db/seed.sql` (datos de demostración). Para volver a sembrar desde cero:
+
+```bash
+docker compose down -v && docker compose up -d --build
+```
+
+## Datos de demostración
+
+20 productos en las 6 categorías, 2 pedidos de ejemplo y estas cuentas
+(solo para desarrollo local; las contraseñas se guardan en texto plano):
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | admin@spinzone.cl | admin123 |
+| Vendedor | vendedor@spinzone.cl | vendedor123 |
+| Bodeguero | bodega@spinzone.cl | bodega123 |
+| Contador | contabilidad@spinzone.cl | conta123 |
+| Cliente | cliente@spinzone.cl | cliente123 |
+| Cliente VIP | vip@spinzone.cl | vip12345 |
+
+## Variables de entorno
+
+Ver `.env.example`. `NEXT_PUBLIC_API_URL` y `NEXT_PUBLIC_FASTAPI_URL` son las URLs
+que usa el **navegador** y se incorporan al build del frontend: si cambias
+alguna, reconstruye con `docker compose up -d --build frontend`.
+
+Sin credenciales de Webpay, el backend usa las de integración de Transbank.

@@ -3,10 +3,10 @@ import { setupCacheInterceptors } from './apiInterceptors';
 
 const isClient = typeof window !== 'undefined';
 
-const API_URL = 'https://sz-backend.vercel.app/api';
-//const API_FASTAPI_URL = 'http://127.0.0.1:8000';
-const API_FASTAPI_URL = 'https://szfast-api.vercel.app';
-//const API_URL = 'http://localhost:3001/api';
+// Configurable per environment (docker-compose sets both at build time);
+// the defaults keep the hosted deployment working.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://sz-backend.vercel.app/api';
+const API_FASTAPI_URL = process.env.NEXT_PUBLIC_FASTAPI_URL || 'https://szfast-api.vercel.app';
 
 console.log('API URL:', API_URL);
 

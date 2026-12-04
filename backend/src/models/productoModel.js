@@ -1,9 +1,9 @@
-const supabase = require('../config/db');
+const db = require('../config/db');
 
 class ProductoModel {
   async getAll() {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .select('*');
         
@@ -16,7 +16,7 @@ class ProductoModel {
 
   async getById(id) {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .select('*')
         .eq('id_producto', id)
@@ -33,7 +33,7 @@ class ProductoModel {
     try {
       const { nombre, descripcion, precio, marca, peso, stock, categoria_id } = producto;
       
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .insert([{ 
           nombre, 
@@ -58,7 +58,7 @@ class ProductoModel {
     try {
       const { nombre, descripcion, precio, marca, peso, stock, categoria_id } = producto;
       
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .update({ 
           nombre, 
@@ -82,7 +82,7 @@ class ProductoModel {
 
   async partialUpdate(id, fieldsToUpdate) {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .update(fieldsToUpdate)
         .eq('id_producto', id)
@@ -98,7 +98,7 @@ class ProductoModel {
 
   async delete(id) {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .delete()
         .eq('id_producto', id)
@@ -114,7 +114,7 @@ class ProductoModel {
 
   async search(term) {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .select('*')
         .or(`nombre.ilike.%${term}%,descripcion.ilike.%${term}%`);
@@ -128,7 +128,7 @@ class ProductoModel {
 
   async getByCategoria(categoriaId) {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('producto')
         .select('*')
         .eq('categoria_id', categoriaId);

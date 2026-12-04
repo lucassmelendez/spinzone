@@ -1,4 +1,4 @@
-const supabase = require('../config/db');
+const db = require('../config/db');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 
@@ -18,7 +18,7 @@ class AuthController {
         });
       }
 
-      const { data: existingClient } = await supabase
+      const { data: existingClient } = await db
         .from('cliente')
         .select('*')
         .eq('correo', correo)
@@ -31,7 +31,7 @@ class AuthController {
         });
       }
 
-      const { data: newClient, error: insertError } = await supabase
+      const { data: newClient, error: insertError } = await db
         .from('cliente')
         .insert([
           {
@@ -98,7 +98,7 @@ class AuthController {
     try {
       const { correo, contrasena } = req.body;
 
-      const { data: client, error } = await supabase
+      const { data: client, error } = await db
         .from('cliente')
         .select('*')
         .eq('correo', correo)
@@ -144,7 +144,7 @@ class AuthController {
       const { userId } = req.user;
       const { nombre, apellido, correo, telefono, direccion } = req.body;
 
-      const { error } = await supabase
+      const { error } = await db
         .from('cliente')
         .update({
           nombre,
@@ -157,7 +157,7 @@ class AuthController {
 
       if (error) throw error;
 
-      const { data: updatedClient } = await supabase
+      const { data: updatedClient } = await db
         .from('cliente')
         .select('*')
         .eq('id_cliente', userId)
@@ -179,7 +179,7 @@ class AuthController {
     try {
       const { userId } = req.user;
 
-      const { data: client, error } = await supabase
+      const { data: client, error } = await db
         .from('cliente')
         .select('*')
         .eq('id_cliente', userId)

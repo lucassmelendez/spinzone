@@ -33,9 +33,9 @@ router = APIRouter(
 @router.get("/")
 def obtener_empleados():
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('empleado').select('*').execute()
+        response = db.table('empleado').select('*').execute()
         
         if not response.data:
             return []
@@ -47,9 +47,9 @@ def obtener_empleados():
 @router.get("/{id_empleado}")
 def obtener_empleado(id_empleado: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('empleado').select('*').eq('id_empleado', id_empleado).execute()
+        response = db.table('empleado').select('*').eq('id_empleado', id_empleado).execute()
         
         if not response.data or len(response.data) == 0:
             raise HTTPException(status_code=404, detail="Empleado no encontrado")
@@ -65,13 +65,13 @@ def agregar_empleado(empleado: EmpleadoCreate):
     try:
         rut_formateado = format_rut(empleado.rut)
         
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_rut = supabase.table('empleado').select('id_empleado').eq('rut', rut_formateado).execute()
+        check_rut = db.table('empleado').select('id_empleado').eq('rut', rut_formateado).execute()
         if check_rut.data and len(check_rut.data) > 0:
             raise HTTPException(status_code=409, detail=f"Ya existe un empleado con el RUT: {rut_formateado}")
         
-        response = supabase.table('empleado').insert({
+        response = db.table('empleado').insert({
             "nombre": empleado.nombre,
             "apellido": empleado.apellido,
             "rut": rut_formateado,
@@ -107,9 +107,9 @@ def actualizar_empleado(
         if not any([nombre, apellido, rut, correo, contrasena, direccion, telefono, rol_id]):
             raise HTTPException(status_code=400, detail="Debe proporcionar al menos un campo para actualizar")
         
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_response = supabase.table('empleado').select('id_empleado').eq('id_empleado', id_empleado).execute()
+        check_response = db.table('empleado').select('id_empleado').eq('id_empleado', id_empleado).execute()
         if not check_response.data or len(check_response.data) == 0:
             raise HTTPException(status_code=404, detail="Empleado no encontrado")
         
@@ -131,7 +131,7 @@ def actualizar_empleado(
         if rol_id is not None:
             datos_actualizar["rol_id"] = rol_id
         
-        response = supabase.table('empleado').update(datos_actualizar).eq('id_empleado', id_empleado).execute()
+        response = db.table('empleado').update(datos_actualizar).eq('id_empleado', id_empleado).execute()
         
         return {"mensaje": "Empleado actualizado con éxito", "empleado": response.data[0]}
     except Exception as ex:
@@ -142,13 +142,13 @@ def actualizar_empleado(
 @router.delete("/{id_empleado}")
 def eliminar_empleado(id_empleado: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_response = supabase.table('empleado').select('id_empleado').eq('id_empleado', id_empleado).execute()
+        check_response = db.table('empleado').select('id_empleado').eq('id_empleado', id_empleado).execute()
         if not check_response.data or len(check_response.data) == 0:
             raise HTTPException(status_code=404, detail="Empleado no encontrado")
         
-        response = supabase.table('empleado').delete().eq('id_empleado', id_empleado).execute()
+        response = db.table('empleado').delete().eq('id_empleado', id_empleado).execute()
         
         return {"mensaje": "Empleado eliminado con éxito"}
     except Exception as ex:
@@ -159,9 +159,9 @@ def eliminar_empleado(id_empleado: int):
 @router.get("/rut/{rut}")
 def obtener_empleado_por_rut(rut: str):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('empleado').select('*').eq('rut', rut).execute()
+        response = db.table('empleado').select('*').eq('rut', rut).execute()
         
         if not response.data or len(response.data) == 0:
             raise HTTPException(status_code=404, detail="Empleado no encontrado")
@@ -175,9 +175,9 @@ def obtener_empleado_por_rut(rut: str):
 @router.post("/login", status_code=200)
 def login_empleado(login_data: LoginRequest):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('empleado').select('*').eq('correo', login_data.correo).execute()
+        response = db.table('empleado').select('*').eq('correo', login_data.correo).execute()
         
         if not response.data or len(response.data) == 0:
             raise HTTPException(status_code=404, detail="Empleado no encontrado")

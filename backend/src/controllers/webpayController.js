@@ -1,5 +1,5 @@
 const { WebpayPlus } = require('transbank-sdk');
-const supabase = require('../config/db');
+const db = require('../config/db');
 const { 
     WEBPAY_INTEGRATION_URL, 
     WEBPAY_PRODUCTION_URL, 
@@ -45,7 +45,7 @@ exports.iniciarTransaccion = async (req, res) => {
         console.log('Transacción iniciada:', response);
 
         try {
-            const { error } = await supabase
+            const { error } = await db
                 .from('transacciones_pendientes')
                 .insert({
                     buy_order: buyOrder,
@@ -102,7 +102,7 @@ exports.confirmarTransaccion = async (req, res) => {
 
         if (response.status === 'AUTHORIZED') {
             try {
-                const { data: transaccion, error: selectError } = await supabase
+                const { data: transaccion, error: selectError } = await db
                     .from('transacciones_pendientes')
                     .select('*')
                     .eq('buy_order', response.buy_order)
@@ -112,7 +112,7 @@ exports.confirmarTransaccion = async (req, res) => {
                     console.error('Advertencia: No se encontró la transacción pendiente:', selectError);
                 } else {
                     try {
-                        const { data: pedido, error: insertPedidoError } = await supabase
+                        const { data: pedido, error: insertPedidoError } = await db
                             .from('pedido')
                             .insert({
                                 fecha: new Date().toISOString().split('T')[0],
@@ -138,7 +138,7 @@ exports.confirmarTransaccion = async (req, res) => {
                                     id_producto: item.id
                                 }));
 
-                                const { error: insertDetalleError } = await supabase
+                                const { error: insertDetalleError } = await db
                                     .from('pedido_producto')
                                     .insert(detallesPedido);
 
@@ -149,7 +149,7 @@ exports.confirmarTransaccion = async (req, res) => {
                                     
                                     try {
                                         for (const detalle of detallesPedido) {
-                                            const { data: producto, error: getProductoError } = await supabase
+                                            const { data: producto, error: getProductoError } = await db
                                                 .from('producto')
                                                 .select('stock')
                                                 .eq('id_producto', detalle.id_producto)
@@ -162,7 +162,7 @@ exports.confirmarTransaccion = async (req, res) => {
                                             
                                             const nuevoStock = Math.max(0, producto.stock - detalle.cantidad);
                                             
-                                            const { error: updateStockError } = await supabase
+                                            const { error: updateStockError } = await db
                                                 .from('producto')
                                                 .update({ stock: nuevoStock })
                                                 .eq('id_producto', detalle.id_producto);
@@ -188,7 +188,7 @@ exports.confirmarTransaccion = async (req, res) => {
                     }
 
                     try {
-                        await supabase
+                        await db
                             .from('transacciones_pendientes')
                             .delete()
                             .eq('buy_order', response.buy_order);

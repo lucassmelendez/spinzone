@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth/AuthContext';
-import { isEmpleado, Producto } from '@/lib/api';
+import { API_URL, isEmpleado, Producto } from '@/lib/api';
 import { apiCache } from '@/lib/apiCache';
 import { FiSearch, FiFilter, FiEdit2, FiTrash2, FiArrowLeft, FiPlus, FiAlertTriangle } from 'react-icons/fi';
 import Modal from '@/components/ui/Modal';
@@ -198,7 +198,7 @@ export default function AdminInventario() {
       };
       
       // Enviar datos a la API
-      const response = await fetch(`https://sz-backend.vercel.app/api/productos/${productoEditando.id_producto}`, {
+      const response = await fetch(`${API_URL}/productos/${productoEditando.id_producto}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -247,7 +247,7 @@ export default function AdminInventario() {
       setIsDeleting(true);
       
       // Enviar solicitud de eliminación a la API
-      const response = await fetch(`https://sz-backend.vercel.app/api/productos/${productoAEliminar.id_producto}`, {
+      const response = await fetch(`${API_URL}/productos/${productoAEliminar.id_producto}`, {
         method: 'DELETE',
       });
       
@@ -321,7 +321,7 @@ export default function AdminInventario() {
       };
       
       // Enviar datos a la API
-      const response = await fetch('https://sz-backend.vercel.app/api/productos', {
+      const response = await fetch(`${API_URL}/productos`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

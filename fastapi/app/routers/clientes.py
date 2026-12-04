@@ -25,9 +25,9 @@ router = APIRouter(
 @router.get("/")
 def obtener_clientes():
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('cliente').select('*').execute()
+        response = db.table('cliente').select('*').execute()
         
         if not response.data:
             return []
@@ -39,9 +39,9 @@ def obtener_clientes():
 @router.get("/{id_cliente}")
 def obtener_cliente(id_cliente: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('cliente').select('*').eq('id_cliente', id_cliente).execute()
+        response = db.table('cliente').select('*').eq('id_cliente', id_cliente).execute()
         
         if not response.data or len(response.data) == 0:
             raise HTTPException(status_code=404, detail="Cliente no encontrado")
@@ -64,9 +64,9 @@ def agregar_cliente(
     contrasena: str
 ):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('cliente').insert({
+        response = db.table('cliente').insert({
             "nombre": nombre,
             "apellido": apellido,
             "correo": correo,
@@ -94,13 +94,13 @@ def actualizar_cliente(
         if not datos_actualizar:
             raise HTTPException(status_code=400, detail="Debe proporcionar al menos un campo para actualizar")
         
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_response = supabase.table('cliente').select('id_cliente').eq('id_cliente', id_cliente).execute()
+        check_response = db.table('cliente').select('id_cliente').eq('id_cliente', id_cliente).execute()
         if not check_response.data or len(check_response.data) == 0:
             raise HTTPException(status_code=404, detail="Cliente no encontrado")
         
-        response = supabase.table('cliente').update(datos_actualizar).eq('id_cliente', id_cliente).execute()
+        response = db.table('cliente').update(datos_actualizar).eq('id_cliente', id_cliente).execute()
         
         return {"mensaje": "Cliente actualizado con éxito", "cliente": response.data[0]}
     except Exception as ex:
@@ -111,13 +111,13 @@ def actualizar_cliente(
 @router.delete("/{id_cliente}")
 def eliminar_cliente(id_cliente: int):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        check_response = supabase.table('cliente').select('id_cliente').eq('id_cliente', id_cliente).execute()
+        check_response = db.table('cliente').select('id_cliente').eq('id_cliente', id_cliente).execute()
         if not check_response.data or len(check_response.data) == 0:
             raise HTTPException(status_code=404, detail="Cliente no encontrado")
         
-        response = supabase.table('cliente').delete().eq('id_cliente', id_cliente).execute()
+        response = db.table('cliente').delete().eq('id_cliente', id_cliente).execute()
         
         return {"mensaje": "Cliente eliminado con éxito"}
     except Exception as ex:
@@ -128,9 +128,9 @@ def eliminar_cliente(id_cliente: int):
 @router.get("/rut/{rut}")
 def obtener_cliente_por_rut(rut: str):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('cliente').select('*').eq('rut', rut).execute()
+        response = db.table('cliente').select('*').eq('rut', rut).execute()
         
         if not response.data or len(response.data) == 0:
             raise HTTPException(status_code=404, detail="Cliente no encontrado")
@@ -144,9 +144,9 @@ def obtener_cliente_por_rut(rut: str):
 @router.post("/login", status_code=200)
 def login_cliente(login_data: LoginRequest):
     try:
-        supabase = get_conexion()
+        db = get_conexion()
         
-        response = supabase.table('cliente').select('*').eq('correo', login_data.correo).execute()
+        response = db.table('cliente').select('*').eq('correo', login_data.correo).execute()
         
         if not response.data or len(response.data) == 0:
             raise HTTPException(status_code=404, detail="Cliente no encontrado")
