@@ -3,27 +3,27 @@
 -- Passwords are stored in plain text because that is how the apps compare
 -- them today: use these accounts for local development only.
 
-INSERT INTO producto (nombre, descripcion, precio, marca, peso, stock, categoria_id) VALUES
-    ('Paleta Butterfly Timo Boll ALC', 'Paleta de competición con madera Arylate Carbon, control y velocidad para juego ofensivo.', 129990, 'Butterfly', '90 g', 12, 1),
-    ('Paleta Stiga Pro Carbon', 'Paleta profesional con 5 capas de madera y 2 de carbono, ideal para jugadores avanzados.', 99990, 'Stiga', '88 g', 8, 1),
-    ('Paleta DHS Hurricane Hao', 'Paleta de entrenamiento avanzado con núcleo de madera y mango anatómico.', 74990, 'DHS', '86 g', 15, 1),
-    ('Paleta Joola Rosskopf Classic', 'Paleta para nivel intermedio, equilibrio entre control y potencia.', 39990, 'Joola', '85 g', 20, 1),
-    ('Paleta Donic Level 500', 'Paleta ensamblada para clubes y principiantes avanzados.', 24990, 'Donic', '82 g', 30, 1),
-    ('Bolso Butterfly Kaban', 'Bolso deportivo con compartimento para paletas, zapatillas y ropa.', 34990, 'Butterfly', '650 g', 10, 2),
-    ('Mochila Stiga Sport', 'Mochila ligera con espacio para dos paletas y accesorios.', 27990, 'Stiga', '480 g', 14, 2),
-    ('Estuche Joola Duo Cuadrado', 'Estuche rígido para dos paletas con compartimento para pelotas.', 14990, 'Joola', '220 g', 25, 2),
-    ('Pelotas Butterfly 3 Estrellas (x3)', 'Pelotas homologadas ITTF de 40+ mm para competición.', 12990, 'Butterfly', '8 g', 60, 3),
-    ('Pelotas Nittaku Premium (x3)', 'Pelotas de plástico de alta durabilidad, tres estrellas.', 14990, 'Nittaku', '8 g', 45, 3),
-    ('Pelotas Donic Elite (x6)', 'Pack de entrenamiento con seis pelotas de 40+ mm.', 16990, 'Donic', '16 g', 50, 3),
-    ('Pelotas Stiga Training (x12)', 'Pack económico de pelotas para entrenamiento y robots lanzadores.', 18990, 'Stiga', '32 g', 40, 3),
-    ('Malla Joola Rally Portátil', 'Malla con soporte de abrazadera, se instala en segundos en cualquier mesa.', 19990, 'Joola', '450 g', 18, 4),
-    ('Malla Butterfly Classic', 'Malla reglamentaria con postes de aluminio.', 32990, 'Butterfly', '900 g', 9, 4),
-    ('Mesa Stiga Optimum 30', 'Mesa de competición con superficie de 25 mm y patas plegables.', 549990, 'Stiga', '95 kg', 3, 5),
-    ('Mesa Joola Inside 15', 'Mesa de entrenamiento de interior con ruedas y plegado de una pieza.', 389990, 'Joola', '68 kg', 4, 5),
-    ('Mesa Cornilleau 100 Outdoor', 'Mesa resistente a la intemperie para patio o club.', 459990, 'Cornilleau', '78 kg', 2, 5),
-    ('Goma Butterfly Tenergy 05', 'Goma de ataque con gran efecto y velocidad, 2.1 mm.', 54990, 'Butterfly', '50 g', 22, 6),
-    ('Goma DHS Neo Hurricane 3', 'Goma china de alto efecto para juego de topspin.', 29990, 'DHS', '48 g', 26, 6),
-    ('Goma Yasaka Mark V', 'Goma clásica de control y consistencia, 2.0 mm.', 24990, 'Yasaka', '45 g', 28, 6);
+-- Ids match the photos in frontend/public/productos/<id>.webp (there is no
+-- photo for id 15, so it is skipped). Do not renumber them.
+INSERT INTO producto (id_producto, nombre, descripcion, precio, marca, peso, stock, categoria_id) VALUES
+    (1, 'Madera Butterfly Viscaria Arylate Carbon', 'Madera ofensiva de competición con fibras Arylate Carbon: velocidad y control para juego de ataque.', 189990, 'Butterfly', '90 g', 6, 1),
+    (2, 'Madera DHS Hurricane', 'Madera de cinco capas para jugadores avanzados, con mango anatómico y buen equilibrio entre control y potencia.', 89990, 'DHS', '86 g', 9, 1),
+    (3, 'Mochila Joola Vision', 'Mochila deportiva con compartimento para paletas, ropa y accesorios. Disponible en negro y azul.', 44990, 'Joola', '900 g', 12, 2),
+    (4, 'Bolso deportivo Stiga', 'Bolso amplio con compartimentos para paletas, zapatillas y ropa de entrenamiento.', 39990, 'Stiga', '750 g', 10, 2),
+    (5, 'Funda para paleta Tibhar', 'Funda rígida con cierre para proteger la paleta y llevar pelotas.', 17990, 'Tibhar', '200 g', 25, 2),
+    (6, 'Pelotas de ping pong Radost (x6)', 'Pack de seis pelotas blancas para entrenamiento y juego recreativo.', 4990, 'Radost', '16 g', 80, 3),
+    (7, 'Caja de 120 pelotas Joola 3 estrellas', 'Caja de entrenamiento con 120 pelotas de tres estrellas, ideal para clubes y colegios.', 79990, 'Joola', '1 kg', 15, 3),
+    (8, 'Pelota Andro 3 estrellas 40+', 'Pelota de competición de tres estrellas y 40 mm, aprobada para torneos.', 2490, 'Andro', '3 g', 150, 3),
+    (9, 'Poste y malla Double Fish', 'Poste con malla reglamentaria y base de fijación firme para mesas de competición.', 34990, 'Double Fish', '1.2 kg', 14, 4),
+    (10, 'Set de malla K-FIT', 'Set de ping pong con malla y soportes, listo para instalar en cualquier mesa.', 12990, 'K-FIT', '450 g', 30, 4),
+    (11, 'Soporte de malla de pinza Double Fish', 'Soporte de pinza regulable que se instala en segundos y mantiene la malla tensa.', 15990, 'Double Fish', '600 g', 22, 4),
+    (12, 'Mesa de competición azul ITTF', 'Mesa plegable de competición con superficie azul homologada y ruedas para guardarla.', 549990, 'Double Fish', '95 kg', 3, 5),
+    (13, 'Mesa negra con borde verde', 'Mesa de entrenamiento de diseño oscuro con líneas verdes, plegable y con ruedas.', 489990, 'Joola', '78 kg', 2, 5),
+    (14, 'Mesa azul de entrenamiento con ruedas', 'Mesa azul plegable con ruedas y niveladores, pensada para club y uso intensivo.', 429990, 'Double Fish', '70 kg', 4, 5),
+    (16, 'Goma Loki Pink 3', 'Goma de control con esponja blanda y superficie con buen agarre.', 24990, 'Loki', '45 g', 24, 6),
+    (17, 'Goma Loki RXTON 1', 'Goma para juego ofensivo con esponja de alta densidad y gran velocidad.', 29990, 'Loki', '48 g', 20, 6),
+    (18, 'Goma Butterfly Tenergy 05', 'Goma de ataque de gama alta con gran efecto y velocidad.', 69990, 'Butterfly', '50 g', 18, 6);
+SELECT setval('producto_id_producto_seq', 18);
 
 INSERT INTO cliente (nombre, apellido, correo, contrasena, telefono, direccion, rut, id_rol) VALUES
     ('Camila', 'Rojas', 'cliente@spinzone.cl', 'cliente123', 912345678, 'Av. Providencia 1234, Santiago', '12345678-5', 1),
@@ -35,12 +35,16 @@ INSERT INTO empleado (nombre, apellido, rut, correo, contrasena, direccion, tele
     ('Matías', 'Pérez', '33333333-3', 'bodega@spinzone.cl', 'bodega123', 'Bodega Central', 933333333, 4),
     ('Francisca', 'Núñez', '44444444-4', 'contabilidad@spinzone.cl', 'conta123', 'Casa matriz', 944444444, 5);
 
--- Sample orders: one paid with Webpay and delivered, one pending transfer.
+-- Sample orders (they feed the "most sold" ranking on the home page).
 INSERT INTO pedido (fecha, medio_pago_id, id_estado_envio, id_estado, id_cliente) VALUES
-    (CURRENT_DATE - 7, 2, 3, 1, 1),
+    (CURRENT_DATE - 9, 2, 3, 1, 1),
+    (CURRENT_DATE - 3, 2, 1, 1, 1),
     (CURRENT_DATE - 1, 1, 2, 2, 2);
 
 INSERT INTO pedido_producto (cantidad, precio_unitario, subtotal, id_pedido, id_producto) VALUES
-    (1, 99990, 99990, 1, 2),
-    (2, 12990, 25980, 1, 9),
-    (1, 549990, 549990, 2, 15);
+    (1, 189990, 189990, 1, 1),
+    (2, 4990, 9980, 1, 6),
+    (2, 69990, 139980, 2, 18),
+    (1, 79990, 79990, 2, 7),
+    (1, 12990, 12990, 2, 10),
+    (1, 549990, 549990, 3, 12);

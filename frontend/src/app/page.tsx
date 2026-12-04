@@ -8,6 +8,9 @@ import ProductCarousel from '@/components/ui/ProductCarousel';
 import { FaArrowRight } from 'react-icons/fa';
 import { GiPingPongBat, GiTable, GiBallPyramid } from 'react-icons/gi';
 
+// How many products the home carousel shows (the catalog has 17).
+const HOME_FEATURED_LIMIT = 16;
+
 export default function Home() {
   const [productos, setProductos] = useState<Producto[]>([]);
   const [loading, setLoading] = useState(true);
@@ -16,24 +19,21 @@ export default function Home() {
   useEffect(() => {
     const fetchProductos = async () => {
       try {
-        // Intentar obtener los productos más vendidos primero (con caché)
+        // Productos destacados (con caché)
         try {
-          const productosVendidos = await apiCache.getProductosMasVendidos(15);
-          // Si hay productos vendidos, mostrarlos
-          if (productosVendidos && productosVendidos.length > 0) {
-            setProductos(productosVendidos);
-            setLoading(false);
-            return;
-          }
-        } catch (errorMasVendidos) {
-          console.error('Error al obtener productos más vendidos:', errorMasVendidos);
-          // Si falla, continuamos con la carga normal
+          // Best sellers first, completed with the rest of the catalog so the
+          // carousel is never limited to the few products that have sales.
+          const destacados = await apiCache.getProductosDestacados(HOME_FEATURED_LIMIT);
+          setProductos(destacados);
+          setLoading(false);
+          return;
+        } catch (errorDestacados) {
+          console.error('Error al obtener productos destacados:', errorDestacados);
         }
 
-        // Carga normal como fallback (con caché)
+        // Fallback: plain catalog (cached)
         const data = await apiCache.getProductos();
-        // Mostrar hasta 15 productos para el carrusel
-        setProductos(data.slice(0, 15));
+        setProductos(data.slice(0, HOME_FEATURED_LIMIT));
         setLoading(false);
       } catch (error) {
         console.error('Error al cargar productos:', error);

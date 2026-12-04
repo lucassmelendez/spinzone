@@ -30,7 +30,7 @@ docker compose down -v && docker compose up -d --build
 
 ## Datos de demostración
 
-20 productos en las 6 categorías, 2 pedidos de ejemplo y estas cuentas
+17 productos en las 6 categorías (cada id coincide con su foto), 3 pedidos de ejemplo y estas cuentas
 (solo para desarrollo local; las contraseñas se guardan en texto plano):
 
 | Rol | Correo | Contraseña |
