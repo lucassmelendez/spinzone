@@ -4,10 +4,10 @@ Tienda en línea de artículos de tenis de mesa. Tres servicios sobre PostgreSQL
 
 | Servicio | Tecnología | Puerto |
 | --- | --- | --- |
-| `frontend` | Next.js | 3000 |
-| `backend` | Express (productos, autenticación, Webpay, dólar observado) | 3001 |
-| `fastapi` | FastAPI (clientes, empleados, pedidos) | 8000 |
-| `db` | PostgreSQL 16 | solo red interna |
+| `spinzone-web` | Next.js | 3000 |
+| `spinzone-api` | Express (productos, autenticación, Webpay, dólar observado) | 3001 |
+| `spinzone-gestion-api` | FastAPI (clientes, empleados, pedidos) | 8000 |
+| `spinzone-db` | PostgreSQL 16 | solo red interna |
 
 ## Levantar con Docker Compose
 
@@ -43,6 +43,6 @@ docker compose down -v && docker compose up -d --build
 
 Ver `.env.example`. `NEXT_PUBLIC_API_URL` y `NEXT_PUBLIC_FASTAPI_URL` son las URLs
 que usa el **navegador** y se incorporan al build del frontend: si cambias
-alguna, reconstruye con `docker compose up -d --build frontend`.
+alguna, reconstruye con `docker compose up -d --build spinzone-web`.
 
 Sin credenciales de Webpay, el backend usa las de integración de Transbank.
