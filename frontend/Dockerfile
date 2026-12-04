@@ -23,6 +23,6 @@ RUN npm ci --omit=dev
 COPY --from=build /app/.next ./.next
 COPY --from=build /app/public ./public
 COPY --from=build /app/next.config.mjs ./
-EXPOSE 3000
+EXPOSE 4322
 USER node
-CMD ["npx", "next", "start", "-H", "0.0.0.0", "-p", "3000"]
+CMD ["npx", "next", "start", "-H", "0.0.0.0", "-p", "4322"]
