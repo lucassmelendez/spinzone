@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from starlette.routing import Match
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import clientes, empleados, pedidos, pedido_producto
 from app.logging_config import configure_logging
@@ -9,8 +10,23 @@ configure_logging()
 app = FastAPI(
     title="API de gestión de SpinZone",
     version="1.0.0",
-    description="API para gestionar clientes y empleados usando FastAPI y PostgreSQL"
+    description="API para gestionar clientes y empleados usando FastAPI y PostgreSQL",
+    # Slashes are tolerated by the middleware below instead of redirecting:
+    # a redirect would expose this service's internal host behind a proxy.
+    redirect_slashes=False,
 )
+
+
+@app.middleware("http")
+async def tolerate_trailing_slash(request: Request, call_next):
+    scope = request.scope
+    path = scope["path"]
+    if not any(route.matches(scope)[0] == Match.FULL for route in app.router.routes):
+        alternative = path[:-1] if path.endswith("/") else path + "/"
+        candidate = {**scope, "path": alternative}
+        if any(route.matches(candidate)[0] == Match.FULL for route in app.router.routes):
+            scope["path"] = alternative
+    return await call_next(request)
 
 app.add_middleware(
     CORSMiddleware,

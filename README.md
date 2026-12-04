@@ -4,9 +4,9 @@ Tienda en línea de artículos de tenis de mesa. Tres servicios sobre PostgreSQL
 
 | Servicio | Tecnología | Puerto |
 | --- | --- | --- |
-| `spinzone-web` | Next.js | 3000 |
-| `spinzone-api` | Express (productos, autenticación, Webpay, dólar observado) | 3001 |
-| `spinzone-gestion-api` | FastAPI (clientes, empleados, pedidos) | 8000 |
+| `spinzone-web` | Next.js | 4322 (host) → 3000 |
+| `spinzone-api` | Express (productos, autenticación, Webpay, dólar observado) | solo red interna (3001) |
+| `spinzone-gestion-api` | FastAPI (clientes, empleados, pedidos) | solo red interna (8000) |
 | `spinzone-db` | PostgreSQL 16 | solo red interna |
 
 ## Levantar con Docker Compose
@@ -16,7 +16,10 @@ cp .env.example .env      # ajusta POSTGRES_PASSWORD y JWT_SECRET
 docker compose up -d --build
 ```
 
-Abre http://localhost:3000. La documentación de FastAPI está en http://localhost:8000/docs.
+Abre http://localhost:4322. Es el único puerto publicado: el navegador solo habla
+con la web, que reenvía `/api/*` a `spinzone-api` y `/gestion/*` a
+`spinzone-gestion-api` por la red privada de Docker. Las APIs y la base de datos
+no son accesibles desde fuera.
 
 En el **primer arranque** (volumen vacío) la base de datos ejecuta `db/init.sql`
 (esquema) y `db/seed.sql` (datos de demostración). Para volver a sembrar desde cero:
