@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import DemoBanner from '@/components/layout/DemoBanner';
 import { ThemeProvider } from '@/lib/useTheme';
 import { AuthProvider } from '@/lib/auth/AuthContext';
 import { LoginModalProvider } from '@/lib/auth/LoginModalContext';
@@ -34,6 +35,7 @@ export default function RootLayout({
               <CacheProvider>
                 <CurrencyProvider>
                   <AppProvider>
+                    <DemoBanner />
                     <Header />
                     <main className="flex-grow pb-12">{children}</main>
                     <Footer />
